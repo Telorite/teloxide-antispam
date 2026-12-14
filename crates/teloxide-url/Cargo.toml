@@ -17,4 +17,6 @@ linkify = "0.11"
 teloxide = { git = "https://github.com/Mar2ianen/teloxide-fork", rev = "76591fdf626974fac492f1f8eb411b3e4f4d7601", default-features = false, optional = true, features = ["rich-text"] }
 
 [dev-dependencies]
+serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+proptest = { version = "=1.12.0", default-features = false, features = ["std"] }
