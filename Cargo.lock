@@ -1906,7 +1906,7 @@ checksum = "20f34339676cdcab560c9a82300c4c2581f68b9369aedf0fae86f2ff9565ff3e"
 [[package]]
 name = "teloxide"
 version = "0.21.0-rc.2"
-source = "git+https://github.com/Mar2ianen/teloxide-fork?rev=76591fdf626974fac492f1f8eb411b3e4f4d7601#76591fdf626974fac492f1f8eb411b3e4f4d7601"
+source = "git+https://github.com/Mar2ianen/teloxide-fork?rev=221227ad1544ecc9acfe063b92e8fdb808f7cef8#221227ad1544ecc9acfe063b92e8fdb808f7cef8"
 dependencies = [
  "bytes",
  "derive_more",
@@ -1955,8 +1955,8 @@ dependencies = [
 
 [[package]]
 name = "teloxide-core"
-version = "0.17.0-rc.2"
-source = "git+https://github.com/Mar2ianen/teloxide-fork?rev=76591fdf626974fac492f1f8eb411b3e4f4d7601#76591fdf626974fac492f1f8eb411b3e4f4d7601"
+version = "0.17.0-rc.3"
+source = "git+https://github.com/Mar2ianen/teloxide-fork?rev=221227ad1544ecc9acfe063b92e8fdb808f7cef8#221227ad1544ecc9acfe063b92e8fdb808f7cef8"
 dependencies = [
  "bitflags",
  "bytes",
