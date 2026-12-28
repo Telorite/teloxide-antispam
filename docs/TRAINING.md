@@ -25,10 +25,24 @@ its exact historical order and tokenizers. Keep the original raw text and V2
 artifact available during any consumer migration; deploy V3 only with a
 separately validated V3 artifact and rollback path.
 
-The Unicode 18 conformance/differential suite currently reports 270 differing
+The Unicode 18 conformance/differential suite previously reported 270 differing
 NFKC corpus input columns out of 100,855 versus `unicode-normalization`
 0.1.25, and 212 differing full-fold mappings out of 1,606 versus Rust
 `to_lowercase()`. These are expected behavior changes, not a parity claim.
+
+V2 retains `unicode-spam-v2` and existing model metadata, but now pins
+`unicode-normalization` 0.1.26 (Unicode 18). The normalization component
+passed 100,170 Unicode 17 and 100,855 Unicode 18 conformance inputs with
+zero mismatches. The previous and updated V2 modules produced identical
+prepared text, observations, word tokens and char tokens on all 100,170
+Unicode 17 conformance inputs. On the Unicode 18 corpus, 270 prepared
+views differed, 180 word-token results differed and 270 char-token results
+differed; all affected inputs contained a previously unassigned scalar.
+This is an explicitly accepted expansion of the V2 Unicode input profile,
+not a claim of model equivalence on arbitrary text. The mandatory Unicode
+CI lane checks all normative NFKC results and a frozen V2 compatibility
+digest on 100,295 columns containing only Unicode 17 assigned scalars.
+
 V3 case-folds before applying the UTS #39 skeleton once to each token (`Þ`
 produces `p` in the V3 projection). The complete V3 preprocessing/tokenizer
 version is part of model metadata. Use raw source text for scoring, never a

@@ -167,11 +167,26 @@ SHA-256 digests are recorded in that directory. The `unicode-v3` CI job runs
 the same corpus checks and a 512-case property test. V2 remains covered by
 the ordinary `unicode` and default feature jobs.
 
-The pinned Unicode 18 differential run currently finds 270 NFKC input-column
+The pinned Unicode 18 differential run previously found 270 NFKC input-column
 differences out of 100,855 normalization-corpus inputs versus
 `unicode-normalization` 0.1.25, and 212 differing mappings out of 1,606 versus
 Rust `to_lowercase()`. These are expected Unicode-version/full-case-fold
-changes; ICU4X output is checked against the official corpus. Exhaustive
+changes; ICU4X output is checked against the official corpus.
+
+V2 retains `unicode-spam-v2` and existing model metadata, but now pins
+`unicode-normalization` 0.1.26 (Unicode 18). The normalization component
+passed 100,170 Unicode 17 and 100,855 Unicode 18 conformance inputs with
+zero mismatches. The previous and updated V2 modules produced identical
+prepared text, observations, word tokens and char tokens on all 100,170
+Unicode 17 conformance inputs. On the Unicode 18 corpus, 270 prepared
+views differed, 180 word-token results differed and 270 char-token results
+differed; all affected inputs contained a previously unassigned scalar.
+This is an explicitly accepted expansion of the V2 Unicode input profile,
+not a claim of model equivalence on arbitrary text. The mandatory Unicode
+CI lane checks all normative NFKC results and a frozen V2 compatibility
+digest on 100,295 columns containing only Unicode 17 assigned scalars.
+
+Exhaustive
 scalar comparison also finds four V2/Unicode 18 whitespace differences
 (Python-compatible U+001C–U+001F) and 258 variation-selector differences
 (V2 only strips FE0E/FE0F in words; V3 uses the full Unicode property); the

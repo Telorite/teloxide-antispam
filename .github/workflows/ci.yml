@@ -30,6 +30,17 @@ jobs:
           esac
           cargo test --locked --workspace --all-targets "${args[@]}"
           cargo clippy --locked --workspace --all-targets "${args[@]}" -- -D warnings
+      - name: Verify independent NFKC and historical assigned V2 profile
+        if: matrix.features == 'unicode'
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "25a50d816764b04abfb4a646d3eb2b2a803284c3873d9a06757b94fe4513dde3  test-data/unicode/18.0.0/NormalizationTest.txt" | sha256sum -c -
+          echo "92025ce352b7b2a603422e07c24da977345d2ef777b9d6044a6f90c0e48d3022  test-data/unicode/17.0.0/unassigned-ranges.tsv" | sha256sum -c -
+          result="$(cargo run --locked --quiet --no-default-features --features unicode --example verify_v2_unicode17 | sha256sum)"
+          expected="$(cat test-data/unicode/17.0.0/v2-view.sha256)"
+          test "${result%% *}" = "$expected"
+          echo "Historical V2 assigned profile: 100295 exact serialized views verified"
       - name: Compile Unicode V3 fuzz target
         if: matrix.features == 'unicode-v3'
         run: cargo check --locked --manifest-path fuzz/Cargo.toml
